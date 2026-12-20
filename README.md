@@ -4,6 +4,18 @@ A premium-feeling, mobile-first Ultimate Tic-Tac-Toe game with a Wordle-style da
 one new strategic challenge a day, identical for every player, playable against a built-in
 AI opponent. Built with React, TypeScript, and Motion for React.
 
+**Live demo:** <https://ultimate-tic-tac-toe-theta-five.vercel.app>
+
+## Architecture and trade-offs
+
+The rules, the date seed, and the minimax search are plain TypeScript. There is no server
+and no account. The daily opening is hashed from the UTC date, so every player gets the
+same puzzle without a stored puzzle list. The opponent searches with minimax and alpha-beta
+pruning, and it can only return a legal move. The day's result is kept in `localStorage`,
+which avoids accounts and also means a cleared browser forgets that day.
+
+A board screenshot still needs to be added here.
+
 ## The game
 
 Ultimate Tic-Tac-Toe is played on a 3x3 grid of 3x3 tic-tac-toe boards.
@@ -71,12 +83,10 @@ npm run preview
 
 This is a static Vite build with no server-side code or environment variables required.
 
-1. Push the repository to GitHub (see the commands your assistant provided alongside this
-   README).
-2. In Vercel, import the GitHub repository as a new project.
-3. Framework preset: **Vite**. Vercel auto-detects the build command (`npm run build`) and
+1. In Vercel, import the GitHub repository as a new project.
+2. Framework preset: **Vite**. Vercel auto-detects the build command (`npm run build`) and
    output directory (`dist`) — no configuration file is required.
-4. Deploy. Every subsequent push to the default branch redeploys automatically; other
+3. Deploy. Every subsequent push to the default branch redeploys automatically; other
    branches and PRs get their own preview URLs.
 
 ## Development reset procedure
@@ -98,3 +108,7 @@ localStorage.setItem('uttt:dev-reset', 'true')
 then reload the page. The app detects the flag on load, clears today's stored result, and
 restarts the same daily puzzle (the puzzle is generated from a date-based seed, so it's
 identical). The flag is one-shot and removes itself, so normal play afterward is unaffected.
+
+## License
+
+[MIT](LICENSE) © 2026 Yosef Mekonnen
